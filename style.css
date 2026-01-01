@@ -1,0 +1,163 @@
+:root{
+  --bg:#020617;
+  --card:#0f172a;
+  --text:#e5e7eb;
+  --muted:#94a3b8;
+  --primary:#22c55e;
+  --secondary:#38bdf8;
+  --glass:rgba(255,255,255,.08);
+}
+
+body.light{
+  --bg:#f8fafc;
+  --card:#ffffff;
+  --text:#0f172a;
+  --muted:#475569;
+  --primary:#16a34a;
+  --secondary:#0284c7;
+  --glass:rgba(0,0,0,.05);
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:'Inter',sans-serif;
+  background:linear-gradient(135deg,var(--bg),#0b1220);
+  color:var(--text);
+  transition:.3s;
+}
+
+/* ===== BLUE HEADER ===== */
+header{
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:linear-gradient(135deg,#0ea5e9,#2563eb,#1e40af);
+  border-bottom:1px solid rgba(255,255,255,.15);
+  box-shadow:0 10px 30px rgba(0,0,0,.35);
+}
+
+.header-inner{
+  max-width:1200px;
+  margin:auto;
+  padding:18px 24px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+
+header h1{
+  color:#fff;
+  margin:0;
+}
+
+.header-actions{
+  margin-left:auto;
+  display:flex;
+  gap:10px;
+}
+
+/* BUTTONS */
+.btn{
+  padding:10px 14px;
+  border-radius:12px;
+  border:none;
+  font-weight:600;
+  cursor:pointer;
+}
+
+.btn.secondary{
+  background:linear-gradient(135deg,#38bdf8,#0ea5e9);
+  color:#022c22;
+}
+
+.btn.ghost{
+  background:rgba(255,255,255,.15);
+  border:1px solid rgba(255,255,255,.3);
+  color:#fff;
+}
+
+.favorite-active{
+  background:#f43f5e!important;
+  color:#fff!important;
+}
+
+/* FILTERS */
+.filters{
+  max-width:1200px;
+  margin:20px auto;
+  padding:0 20px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:12px;
+}
+
+/* INPUT & SELECT */
+input,
+select{
+  padding:10px 12px;
+  border-radius:12px;
+  background:var(--card);
+  border:1px solid rgba(255,255,255,.2);
+  color:var(--text);
+  outline:none;
+  appearance:none;
+}
+
+/* DARK DROPDOWN */
+select option{
+  background:var(--card);
+  color:var(--text);
+}
+
+select option:checked,
+select option:hover{
+  background:var(--secondary);
+  color:#020617;
+}
+
+/* Custom arrow */
+select{
+  background-image:
+    linear-gradient(135deg,var(--glass),var(--glass)),
+    url("data:image/svg+xml,%3Csvg fill='white' height='20' viewBox='0 0 24 24' width='20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 12px center;
+  padding-right:36px;
+}
+
+/* GRID */
+#recipeList{
+  max-width:1200px;
+  margin:auto;
+  padding:0 20px 40px;
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:20px;
+}
+
+.card{
+  background:var(--card);
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 20px 40px rgba(0,0,0,.35);
+}
+
+.card img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+}
+
+.card h3{margin:14px}
+.card p{margin:0 14px 10px;color:var(--muted)}
+.card .btn{
+  margin:0 14px 14px;
+  width:calc(100% - 28px);
+}
+
+.loading{
+  text-align:center;
+  color:var(--muted);
+}

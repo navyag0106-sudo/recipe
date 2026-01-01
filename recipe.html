@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recipe Details</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <h1>📖 Recipe Details</h1>
+    <div class="header-actions">
+      <button class="btn ghost" onclick="window.location.href='index.html'">⬅ Back</button>
+    </div>
+  </div>
+</header>
+
+<main class="recipe-detail" id="recipeDetail">
+  <p class="loading">Loading recipe...</p>
+</main>
+
+<script src="recipes.js"></script>
+<script>
+const params = new URLSearchParams(window.location.search);
+const id = parseInt(params.get("id"));
+const recipe = recipes.find(r => r.id === id);
+
+if(recipe){
+  document.getElementById("recipeDetail").innerHTML = `
+    
+    <h2>${recipe.name}</h2>
+
+    <div class="popup-info">
+      <p><b>Category:</b> ${recipe.category}</p>
+      <p><b>Time:</b> ${recipe.time}</p>
+      <p><b>Difficulty:</b> ${recipe.difficulty}</p>
+      <p><b>Calories:</b> ${recipe.calories}</p>
+    </div>
+
+    <section>
+      <h3>Ingredients</h3>
+      <ul>${recipe.ingredients.map(i => `<li>${i}</li>`).join("")}</ul>
+    </section>
+
+    <section>
+      <h3>Steps</h3>
+      <ol>${recipe.steps.map(s => `<li>${s}</li>`).join("")}</ol>
+    </section>
+
+    <a href="${recipe.video}" target="_blank" class="btn secondary">▶ Watch Video</a>
+  `;
+}else{
+  document.getElementById("recipeDetail").innerHTML = "<p>Recipe not found</p>";
+}
+</script>
+
+</body>
+</html>

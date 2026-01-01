@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Recipe Explorer</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <h1>🍽️ Recipe Explorer</h1>
+
+    <div class="header-actions">
+      <button id="themeToggle" class="btn ghost">🌙 Dark</button>
+      <button id="favoritesBtn" class="btn ghost">❤️ Favorites</button>
+      <button id="randomBtn" class="btn secondary">🎲 Random</button>
+    </div>
+  </div>
+</header>
+
+<section class="filters">
+  <input type="text" id="searchBar" placeholder="Search recipes or ingredients">
+
+  <select id="categoryFilter">
+    <option value="all">All Categories</option>
+  </select>
+
+  <select id="difficultyFilter">
+    <option value="all">All Difficulty</option>
+    <option value="Easy">Easy</option>
+    <option value="Medium">Medium</option>
+    <option value="Hard">Hard</option>
+  </select>
+
+  <select id="sortBy">
+    <option value="name">Sort by Name</option>
+    <option value="time">Sort by Time</option>
+    <option value="difficulty">Sort by Difficulty</option>
+  </select>
+</section>
+
+<main id="recipeList">
+  <p class="loading">Loading recipes...</p>
+</main>
+
+<script src="recipes.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
